@@ -73,6 +73,14 @@ styles.css   styling
 app.js       all app logic: state, units, geometry, tools, rendering, panels, import/export
 ```
 
+## Project docs and deploy
+
+- [`CLAUDE.md`](CLAUDE.md): the spec. Rules, data model, units, fit-check rules, workflow.
+- [`LOG.md`](LOG.md): build log, one entry per step: what was planned, what changed, what
+  broke, and what was decided.
+- `.github/workflows/deploy.yml`: on every push to `main`, it syntax-checks `app.js` and
+  publishes the site to GitHub Pages (set the repo's Pages source to "GitHub Actions").
+
 ## Credits
 
 Built for TCSS 490 (Autumn 2026) as an extra artifact. Developed with help from Claude Code (Anthropic).

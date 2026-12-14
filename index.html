@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RoomFit — 2D Layout Planner</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="toolbar">
+    <div class="brand">RoomFit</div>
+
+    <div class="group" id="tools" role="toolbar" aria-label="Tools">
+      <button data-tool="select"  title="Select, move, rotate (1)">Select</button>
+      <button data-tool="room"    title="Drag to draw a rectangular room (2)">Room</button>
+      <button data-tool="wall"    title="Click points to draw walls of any shape (3)">Walls</button>
+      <button data-tool="door"    title="Click a wall to add a door (4)">Door</button>
+      <button data-tool="window"  title="Click a wall to add a window (5)">Window</button>
+      <button data-tool="measure" title="Drag to measure a distance (6)">Measure</button>
+    </div>
+
+    <div class="group">
+      <button id="undo" title="Undo (Ctrl+Z)">Undo</button>
+      <button id="redo" title="Redo (Ctrl+Y)">Redo</button>
+    </div>
+
+    <div class="group">
+      <div class="seg" role="group" aria-label="Units">
+        <button id="unitImperial" title="Feet and inches">ft / in</button>
+        <button id="unitMetric" title="Meters and centimeters">m / cm</button>
+      </div>
+      <label class="check"><input type="checkbox" id="snap"> Snap</label>
+      <label class="check" title="Lock rooms, walls, doors and windows so only furniture moves"><input type="checkbox" id="lockWalls"> Lock walls</label>
+      <button id="fit" title="Fit layout to screen (0)">Fit</button>
+    </div>
+
+    <div class="group right">
+      <button id="exportPng" title="Save the current view as an image">Save PNG</button>
+      <button id="exportJson" title="Download all layouts and library as a JSON file">Export</button>
+      <button id="importJson" title="Load layouts from a JSON file">Import</button>
+      <input type="file" id="importFile" accept=".json,application/json" hidden>
+    </div>
+  </header>
+
+  <main>
+    <aside class="panel left">
+      <section>
+        <h2>Layouts</h2>
+        <select id="layoutSelect" aria-label="Current layout"></select>
+        <div class="btnrow">
+          <button id="layoutNew">New</button>
+          <button id="layoutDup">Duplicate</button>
+          <button id="layoutRename">Rename</button>
+          <button id="layoutDelete" class="danger">Delete</button>
+        </div>
+      </section>
+
+      <section class="grow">
+        <h2>Furniture library</h2>
+        <p class="muted small">Click a piece to place it in the middle of the view.</p>
+        <ul id="library" class="library"></ul>
+        <form id="libForm" class="libform" autocomplete="off">
+          <h3>Add furniture</h3>
+          <input id="libName" placeholder="Name (e.g. Couch)" required maxlength="40">
+          <div class="pair">
+            <input id="libW" placeholder="Width" required aria-label="Width">
+            <span>×</span>
+            <input id="libD" placeholder="Depth" required aria-label="Depth">
+          </div>
+          <div class="pair">
+            <input id="libColor" type="color" value="#8fb3de" aria-label="Color">
+            <button type="submit" class="primary">Add to library</button>
+          </div>
+          <p id="libError" class="error small" hidden></p>
+        </form>
+      </section>
+    </aside>
+
+    <div id="stage">
+      <canvas id="canvas" tabindex="0" aria-label="Layout canvas"></canvas>
+      <div id="hint"></div>
+    </div>
+
+    <aside class="panel right">
+      <section>
+        <h2>Selection</h2>
+        <div id="props"></div>
+      </section>
+      <section>
+        <h2>Fit check</h2>
+        <ul id="warnings" class="warnings"></ul>
+      </section>
+      <section>
+        <h2>Shortcuts</h2>
+        <dl class="keys">
+          <dt>1–6</dt><dd>Tools</dd>
+          <dt>Drag empty / Space / right-drag</dt><dd>Pan</dd>
+          <dt>Wheel</dt><dd>Zoom</dd>
+          <dt>R / Shift+R</dt><dd>Rotate ±90°</dd>
+          <dt>Arrows</dt><dd>Nudge (Shift = more)</dd>
+          <dt>Ctrl+D</dt><dd>Duplicate</dd>
+          <dt>Del</dt><dd>Delete</dd>
+          <dt>F / H</dt><dd>Flip door side / hinge</dd>
+          <dt>Alt (hold)</dt><dd>Turn off snapping</dd>
+          <dt>0</dt><dd>Fit to screen</dd>
+        </dl>
+      </section>
+    </aside>
+  </main>
+
+  <footer id="status"></footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
